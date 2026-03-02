@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Deepak Kirana Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<style>
+body{margin:0;font-family:Arial;background:#f5f5f5;}
+header{background:#01210b;color:white;padding:15px;text-align:center;}
+nav{background:#111;padding:10px;display:flex;justify-content:space-between;}
+nav a{color:white;text-decoration:none;margin:0 10px;}
+.cart{background:orange;padding:5px 10px;border-radius:5px;}
+.hero{background:linear-gradient(to right, green, darkgreen);color:white;padding:60px 20px;text-align:center;}
+.products{display:flex;flex-wrap:wrap;justify-content:center;padding:20px;}
+.card{background:white;width:220px;margin:15px;padding:15px;text-align:center;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.2);}
+.card button{background:green;color:white;border:none;padding:8px 15px;cursor:pointer;}
+#cart-items{padding:20px;background:white;margin:20px;border-radius:10px;}
+footer{background:#111;color:white;text-align:center;padding:10px;}
+</style>
+
+<script>
+
+let cart = [];
+let total = 0;
+
+function addToCart(product, price){
+    cart.push({product, price});
+    total += price;
+    updateCart();
+}
+
+function removeItem(index){
+    total -= cart[index].price;
+    cart.splice(index,1);
+    updateCart();
+}
+
+function updateCart(){
+    document.getElementById("cart-count").innerText = cart.length;
+    let cartList = document.getElementById("cart-list");
+    cartList.innerHTML = "";
+    cart.forEach((item, index)=>{
+        cartList.innerHTML += item.product + 
+        " - ₹" + item.price +
+        " <button onclick='removeItem("+index+")'>X</button><br>";
+    });
+    document.getElementById("total").innerText = total;
+}
+
+function payNow(){
+
+    if(total === 0){
+        alert("Cart is empty!");
+        return;
+    }
+
+    var options = {
+        "key": "YOUR_KEY_ID", 
+        "amount": total * 100,
+        "currency": "INR",
+        "name": "Deepak Kirana Store",
+        "description": "Grocery Payment",
+        "handler": function (response){
+            alert("Payment Successful! Payment ID: " + response.razorpay_payment_id);
+        },
+        "prefill": {
+            "contact": "8448648910"
+        },
+        "theme": {
+            "color": "#0a7c2f"
+        }
+    };
+
+    var rzp1 = new Razorpay(options);
+    rzp1.open();
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+<h1>Deepak Kirana Store</h1>
+</header>
+
+<nav>
+<div>
+<a href="#">Home</a>
+<a href="#products">Products</a>
+</div>
+<div class="cart">
+Cart: <span id="cart-count">0</span>
+</div>
+</nav>
+
+<section class="hero">
+<h2>Har Roz Ki Zaroorat, Sab Kuch Yahan!</h2>
+<p>Best Quality Grocery at Affordable Prices</p>
+</section>
+
+<section id="products" class="products">
+
+<div class="card">
+<h3>Rice</h3>
+<p>₹50/kg</p>
+<button onclick="addToCart('Rice',50)">Add to Cart</button>
+</div>
+
+<div class="card">
+<h3>Wheat</h3>
+<p>₹40/kg</p>
+<button onclick="addToCart('Wheat',40)">Add to Cart</button>
+</div>
+
+<div class="card">
+<h3>Sugar</h3>
+<p>₹45/kg</p>
+<button onclick="addToCart('Sugar',45)">Add to Cart</button>
+</div>
+
+<div class="card">
+<h3>Oil</h3>
+<p>₹120/litre</p>
+<button onclick="addToCart('Oil',120)">Add to Cart</button>
+</div>
+
+</section>
+
+<section id="cart-items">
+<h2>Your Cart</h2>
+<div id="cart-list"></div>
+<h3>Total: ₹<span id="total">0</span></h3>
+
+<button onclick="payNow()" style="background:orange;padding:10px;border:none;cursor:pointer;">
+Pay Now
+</button>
+
+</section>
+
+<footer>
+© 2026 Deepak Kirana Store
+</footer>
+
+</body>
+</html>
