@@ -1,769 +1,351 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<title>Deepak Kirana Store</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Bazaar - Aapki Online Dukaan</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7f6;
+      color: #222;
+      line-height: 1.4;
+    }
+    header {
+      background: #0f5132;
+      color: #fff;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .brand h1 { font-size: 1.4rem; }
+    .brand p { font-size: 0.85rem; opacity: 0.9; }
 
-  body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: #f0f4f0;
-    color: #222;
-  }
+    .cart-btn {
+      border: none;
+      background: #ff9f1c;
+      color: #fff;
+      border-radius: 999px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
 
-  /* HEADER */
-  header {
-    background: linear-gradient(135deg, #01210b, #0a7c2f);
-    color: white;
-    padding: 18px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-  }
-  header .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  header .logo span { font-size: 2rem; }
-  header h1 { font-size: 1.5rem; }
-  header p { font-size: 0.8rem; opacity: 0.85; }
+    .hero {
+      background: linear-gradient(135deg, #0f5132, #198754);
+      color: #fff;
+      text-align: center;
+      padding: 36px 16px;
+    }
+    .hero h2 { margin-bottom: 8px; }
 
-  /* CART BADGE */
-  #cart-icon {
-    background: orange;
-    color: white;
-    padding: 8px 16px;
-    border-radius: 25px;
-    font-weight: bold;
-    cursor: pointer;
-    font-size: 1rem;
-    border: none;
-    transition: background 0.3s;
-  }
-  #cart-icon:hover { background: #e08800; }
+    .toolbar {
+      background: #fff;
+      padding: 14px 16px;
+      border-bottom: 1px solid #e4e4e4;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .toolbar input, .toolbar select {
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      min-width: 220px;
+    }
 
-  /* NAV */
-  nav {
-    background: #111;
-    display: flex;
-    gap: 10px;
-    padding: 10px 20px;
-    flex-wrap: wrap;
-  }
-  nav a {
-    color: #ccc;
-    text-decoration: none;
-    padding: 5px 12px;
-    border-radius: 5px;
-    transition: background 0.2s;
-    font-size: 0.95rem;
-  }
-  nav a:hover, nav a.active { background: #0a7c2f; color: white; }
+    .products {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
 
-  /* HERO */
-  .hero {
-    background: linear-gradient(135deg, #014d18, #0a7c2f, #1ab545);
-    color: white;
-    padding: 50px 20px;
-    text-align: center;
-  }
-  .hero h2 { font-size: 1.8rem; margin-bottom: 8px; }
-  .hero p { font-size: 1rem; opacity: 0.9; margin-bottom: 20px; }
-  .hero .badges span {
-    background: rgba(255,255,255,0.2);
-    padding: 5px 12px;
-    border-radius: 20px;
-    margin: 4px;
-    display: inline-block;
-    font-size: 0.85rem;
-  }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card .emoji {
+      font-size: 2.2rem;
+      text-align: center;
+    }
+    .card h3 { font-size: 1.02rem; }
+    .price { color: #198754; font-weight: bold; }
 
-  /* SEARCH */
-  .search-bar {
-    display: flex;
-    justify-content: center;
-    padding: 20px;
-    background: white;
-    border-bottom: 1px solid #ddd;
-  }
-  .search-bar input {
-    width: 100%;
-    max-width: 500px;
-    padding: 12px 18px;
-    border: 2px solid #0a7c2f;
-    border-radius: 25px 0 0 25px;
-    font-size: 1rem;
-    outline: none;
-  }
-  .search-bar button {
-    background: #0a7c2f;
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 0 25px 25px 0;
-    cursor: pointer;
-    font-size: 1rem;
-  }
-  .search-bar button:hover { background: #085e24; }
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .qty-row button {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: #198754;
+      color: #fff;
+      cursor: pointer;
+    }
 
-  /* CATEGORY TABS */
-  .categories {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    padding: 15px 20px;
-    flex-wrap: wrap;
-    background: #fff;
-  }
-  .cat-btn {
-    background: #eee;
-    border: 2px solid transparent;
-    padding: 7px 16px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    transition: all 0.2s;
-  }
-  .cat-btn:hover, .cat-btn.active {
-    background: #0a7c2f;
-    color: white;
-    border-color: #0a7c2f;
-  }
+    .add-btn {
+      border: none;
+      background: #198754;
+      color: #fff;
+      padding: 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
 
-  /* PRODUCTS GRID */
-  .section-title {
-    text-align: center;
-    padding: 20px 10px 5px;
-    font-size: 1.4rem;
-    color: #01210b;
-    font-weight: bold;
-  }
-  .products {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 15px;
-    gap: 15px;
-  }
-  .card {
-    background: white;
-    width: 200px;
-    border-radius: 14px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-    text-align: center;
-    overflow: hidden;
-    transition: transform 0.2s, box-shadow 0.2s;
-    display: flex;
-    flex-direction: column;
-  }
-  .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
-  }
-  .card .emoji {
-    font-size: 3rem;
-    padding: 20px 10px 5px;
-    background: #f9fff9;
-  }
-  .card .card-body { padding: 10px 12px 15px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-  .card h3 { font-size: 1rem; color: #222; }
-  .card .unit { font-size: 0.8rem; color: #888; }
-  .card .price { font-size: 1.1rem; font-weight: bold; color: #0a7c2f; }
-  .card .badge-off {
-    display: inline-block;
-    background: #ff4d4d;
-    color: white;
-    font-size: 0.7rem;
-    padding: 2px 8px;
-    border-radius: 10px;
-    margin-bottom: 2px;
-  }
+    #cart-panel {
+      position: fixed;
+      top: 0;
+      right: -360px;
+      width: 340px;
+      max-width: 100vw;
+      height: 100vh;
+      background: #fff;
+      box-shadow: -4px 0 16px rgba(0,0,0,0.2);
+      transition: right 0.25s;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+    }
+    #cart-panel.open { right: 0; }
 
-  /* QUANTITY SELECTOR */
-  .qty-control {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 5px;
-  }
-  .qty-control button {
-    background: #0a7c2f;
-    color: white;
-    border: none;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    font-size: 1.1rem;
-    cursor: pointer;
-    line-height: 1;
-  }
-  .qty-control button:hover { background: #085e24; }
-  .qty-control span { font-size: 1rem; font-weight: bold; min-width: 20px; }
+    .cart-head {
+      background: #198754;
+      color: #fff;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+    }
+    .cart-item {
+      border-bottom: 1px solid #eee;
+      padding: 8px 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .cart-foot {
+      border-top: 1px solid #eee;
+      padding: 12px;
+    }
+    .checkout-btn {
+      width: 100%;
+      border: none;
+      padding: 11px;
+      border-radius: 8px;
+      background: #ff9f1c;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
-  .add-btn {
-    background: #0a7c2f;
-    color: white;
-    border: none;
-    padding: 8px 0;
-    width: 100%;
-    cursor: pointer;
-    font-size: 0.95rem;
-    border-radius: 0 0 14px 14px;
-    margin-top: 8px;
-    transition: background 0.2s;
-  }
-  .add-btn:hover { background: #085e24; }
-  .add-btn.added { background: orange; }
+    footer {
+      margin-top: 10px;
+      text-align: center;
+      padding: 20px;
+      background: #0f5132;
+      color: #d7e4dc;
+      font-size: 0.9rem;
+    }
 
-  /* CART SIDEBAR */
-  #cart-sidebar {
-    display: none;
-    position: fixed;
-    top: 0; right: 0;
-    width: 340px;
-    max-width: 100vw;
-    height: 100vh;
-    background: white;
-    box-shadow: -4px 0 20px rgba(0,0,0,0.2);
-    z-index: 1000;
-    flex-direction: column;
-  }
-  #cart-sidebar.open { display: flex; }
-  #cart-sidebar .cart-header {
-    background: #0a7c2f;
-    color: white;
-    padding: 18px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  #cart-sidebar .cart-header h2 { font-size: 1.2rem; }
-  #cart-sidebar .cart-header button {
-    background: transparent;
-    border: none;
-    color: white;
-    font-size: 1.5rem;
-    cursor: pointer;
-  }
-  #cart-sidebar .cart-items { flex: 1; overflow-y: auto; padding: 15px; }
-  .cart-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px solid #eee;
-  }
-  .cart-item .ci-emoji { font-size: 1.5rem; }
-  .cart-item .ci-info { flex: 1; }
-  .cart-item .ci-info strong { display: block; font-size: 0.95rem; }
-  .cart-item .ci-info span { font-size: 0.85rem; color: #888; }
-  .cart-item .ci-price { font-weight: bold; color: #0a7c2f; }
-  .cart-item .ci-remove {
-    background: #ff4d4d;
-    color: white;
-    border: none;
-    border-radius: 50%;
-    width: 26px; height: 26px;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .cart-empty { text-align: center; padding: 40px 20px; color: #aaa; font-size: 1rem; }
-  .cart-empty span { font-size: 3rem; display: block; margin-bottom: 10px; }
-  #cart-sidebar .cart-footer { padding: 15px 20px; border-top: 1px solid #eee; }
-  #cart-sidebar .cart-footer .total-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 1.1rem;
-    font-weight: bold;
-    margin-bottom: 12px;
-  }
-  #pay-btn {
-    width: 100%;
-    background: orange;
-    color: white;
-    border: none;
-    padding: 14px;
-    border-radius: 10px;
-    font-size: 1.1rem;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background 0.3s;
-  }
-  #pay-btn:hover { background: #e08800; }
-
-  /* OVERLAY */
-  #overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.4);
-    z-index: 999;
-  }
-  #overlay.open { display: block; }
-
-  /* OFFERS BANNER */
-  .offers-banner {
-    background: linear-gradient(90deg, #ff6b00, #ffa500);
-    color: white;
-    padding: 10px;
-    text-align: center;
-    font-size: 0.9rem;
-    font-weight: bold;
-    letter-spacing: 0.5px;
-  }
-
-  /* NOTIFICATION */
-  #notif {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%) translateY(100px);
-    background: #0a7c2f;
-    color: white;
-    padding: 12px 25px;
-    border-radius: 30px;
-    font-size: 0.95rem;
-    z-index: 2000;
-    transition: transform 0.4s;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-  }
-  #notif.show { transform: translateX(-50%) translateY(0); }
-
-  /* FOOTER */
-  footer {
-    background: #01210b;
-    color: #aaa;
-    text-align: center;
-    padding: 25px 20px;
-    margin-top: 30px;
-  }
-  footer .footer-links { margin-bottom: 10px; }
-  footer .footer-links a { color: #aaa; text-decoration: none; margin: 0 8px; font-size: 0.85rem; }
-  footer .footer-links a:hover { color: white; }
-  footer p { font-size: 0.85rem; }
-
-  /* NO RESULTS */
-  .no-results {
-    text-align: center;
-    padding: 40px;
-    width: 100%;
-    color: #888;
-    font-size: 1rem;
-  }
-  .no-results span { font-size: 3rem; display: block; margin-bottom: 10px; }
-
-  @media (max-width: 480px) {
-    header h1 { font-size: 1.2rem; }
-    .hero h2 { font-size: 1.3rem; }
-    .card { width: 160px; }
-    #cart-sidebar { width: 100vw; }
-  }
-</style>
+    @media (max-width: 480px) {
+      .brand h1 { font-size: 1.2rem; }
+      .toolbar input, .toolbar select { min-width: 160px; width: 100%; }
+    }
+  </style>
 </head>
 <body>
-
-<!-- OFFERS BANNER -->
-<div class="offers-banner">
-  🎉 Aaj Ka Offer: Rice & Wheat par 10% OFF! | Free Delivery ₹500+ par | 🛵 Same Day Delivery Available
-</div>
-
-<!-- HEADER -->
-<header>
-  <div class="logo">
-    <span>🛒</span>
-    <div>
-      <h1>Deepak Kirana Store</h1>
-      <p>📍 Apke Mohalle Ki Dukaan</p>
+  <header>
+    <div class="brand">
+      <h1>Online Bazaar</h1>
+      <p>Fresh Grocery, Fast Delivery, Best Price</p>
     </div>
-  </div>
-  <button id="cart-icon" onclick="openCart()">
-    🛒 Cart <span id="cart-count">0</span>
-  </button>
-</header>
+    <button class="cart-btn" onclick="openCart()">Cart (<span id="cart-count">0</span>)</button>
+  </header>
 
-<!-- NAV -->
-<nav>
-  <a href="#" class="active" onclick="filterCat('all')">🏠 Home</a>
-  <a href="#products" onclick="filterCat('all')">🛍️ Products</a>
-  <a href="#offers">🎁 Offers</a>
-  <a href="#contact">📞 Contact</a>
-</nav>
+  <section class="hero">
+    <h2>Mujhe online wala website chahiye - ready hai ✅</h2>
+    <p>Aap products browse karke cart mein add karein aur checkout karein.</p>
+  </section>
 
-<!-- HERO -->
-<section class="hero">
-  <h2>🛒 Har Roz Ki Zaroorat, Sab Kuch Yahan!</h2>
-  <p>Best Quality Grocery at Affordable Prices — Direct from Wholesale Market</p>
-  <div class="badges">
-    <span>✅ Fresh Products</span>
-    <span>🚀 Fast Delivery</span>
-    <span>💰 Best Prices</span>
-    <span>⭐ Trusted Since 2010</span>
-  </div>
-</section>
+  <section class="toolbar">
+    <input id="search" type="text" placeholder="Product search karein..." oninput="applyFilters()">
+    <select id="category" onchange="applyFilters()">
+      <option value="all">All Categories</option>
+      <option value="grains">Grains</option>
+      <option value="oils">Oils</option>
+      <option value="daily">Daily Use</option>
+      <option value="snacks">Snacks</option>
+    </select>
+  </section>
 
-<!-- SEARCH BAR -->
-<div class="search-bar">
-  <input type="text" id="search-input" placeholder="Search karein... (e.g. Rice, Oil, Dal)" oninput="searchProducts()" />
-  <button onclick="searchProducts()">🔍</button>
-</div>
+  <main class="products" id="products"></main>
 
-<!-- CATEGORY TABS -->
-<div class="categories">
-  <button class="cat-btn active" onclick="filterCat('all', this)">🛒 All</button>
-  <button class="cat-btn" onclick="filterCat('grains', this)">🌾 Grains</button>
-  <button class="cat-btn" onclick="filterCat('oils', this)">🫙 Oils</button>
-  <button class="cat-btn" onclick="filterCat('spices', this)">🌶️ Spices</button>
-  <button class="cat-btn" onclick="filterCat('daily', this)">🥛 Daily Use</button>
-  <button class="cat-btn" onclick="filterCat('snacks', this)">🍿 Snacks</button>
-</div>
-
-<!-- PRODUCTS -->
-<div class="section-title" id="products">🛍️ Hamare Products</div>
-<div class="products" id="products-grid"></div>
-
-<!-- NO RESULTS MESSAGE -->
-<div class="no-results" id="no-results" style="display:none;">
-  <span>🔍</span>
-  Koi product nahi mila. Kuch aur search karein.
-</div>
-
-<!-- CART OVERLAY -->
-<div id="overlay" onclick="closeCart()"></div>
-
-<!-- CART SIDEBAR -->
-<div id="cart-sidebar">
-  <div class="cart-header">
-    <h2>🛒 Aapka Cart</h2>
-    <button onclick="closeCart()">✕</button>
-  </div>
-  <div class="cart-items" id="cart-list">
-    <div class="cart-empty">
-      <span>🛒</span>
-      Cart khali hai! Kuch add karein.
+  <aside id="cart-panel">
+    <div class="cart-head">
+      <strong>Aapka Cart</strong>
+      <button onclick="closeCart()" style="border:none;background:transparent;color:#fff;font-size:1.2rem;cursor:pointer;">×</button>
     </div>
-  </div>
-  <div class="cart-footer">
-    <div class="total-row">
-      <span>Kul Total:</span>
-      <span>₹<span id="total">0</span></span>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-foot">
+      <p style="display:flex;justify-content:space-between;margin-bottom:8px;"><span>Total</span><strong>₹<span id="total">0</span></strong></p>
+      <button class="checkout-btn" onclick="checkout()">Checkout</button>
     </div>
-    <button id="pay-btn" onclick="payNow()">💳 Abhi Pay Karein</button>
-  </div>
-</div>
+  </aside>
 
-<!-- NOTIFICATION -->
-<div id="notif">✅ Item cart mein add ho gaya!</div>
+  <footer>
+    © 2026 Online Bazaar | Aapka Vishwas, Hamari Zimmedari
+  </footer>
 
-<!-- OFFERS SECTION -->
-<div id="offers" style="background:white;margin:20px;border-radius:14px;padding:20px;box-shadow:0 3px 12px rgba(0,0,0,0.1);">
-  <h2 style="color:#0a7c2f;margin-bottom:15px;">🎁 Aaj Ki Khaas Deals</h2>
-  <div style="display:flex;flex-wrap:wrap;gap:15px;">
-    <div style="background:#fff3e0;border:2px dashed orange;border-radius:10px;padding:15px;flex:1;min-width:200px;">
-      <strong>🌾 GRAIN500</strong><br>
-      <span style="font-size:0.85rem;color:#888;">Rice aur Wheat par 10% OFF</span>
-    </div>
-    <div style="background:#e8f5e9;border:2px dashed #0a7c2f;border-radius:10px;padding:15px;flex:1;min-width:200px;">
-      <strong>🛵 FREEDEL</strong><br>
-      <span style="font-size:0.85rem;color:#888;">₹500+ order par Free Delivery</span>
-    </div>
-    <div style="background:#fce4ec;border:2px dashed red;border-radius:10px;padding:15px;flex:1;min-width:200px;">
-      <strong>🎉 NEWUSER20</strong><br>
-      <span style="font-size:0.85rem;color:#888;">Pehli baar 20% OFF</span>
-    </div>
-  </div>
-</div>
+  <script>
+    const products = [
+      { id: 1, name: 'Basmati Rice', emoji: '🍚', price: 80, unit: '1 kg', category: 'grains' },
+      { id: 2, name: 'Wheat Atta', emoji: '🌾', price: 46, unit: '1 kg', category: 'grains' },
+      { id: 3, name: 'Mustard Oil', emoji: '🫙', price: 150, unit: '1 ltr', category: 'oils' },
+      { id: 4, name: 'Refined Oil', emoji: '🛢️', price: 138, unit: '1 ltr', category: 'oils' },
+      { id: 5, name: 'Sugar', emoji: '🍬', price: 44, unit: '1 kg', category: 'daily' },
+      { id: 6, name: 'Tea', emoji: '🍵', price: 92, unit: '250 gm', category: 'daily' },
+      { id: 7, name: 'Parle-G', emoji: '🍪', price: 12, unit: '1 pack', category: 'snacks' },
+      { id: 8, name: 'Namkeen', emoji: '🍿', price: 35, unit: '200 gm', category: 'snacks' }
+    ];
 
-<!-- CONTACT SECTION -->
-<div id="contact" style="background:white;margin:20px;border-radius:14px;padding:20px;box-shadow:0 3px 12px rgba(0,0,0,0.1);">
-  <h2 style="color:#0a7c2f;margin-bottom:15px;">📞 Humse Sampark Karein</h2>
-  <p>📱 Phone: <strong>8448648910</strong></p>
-  <p style="margin-top:8px;">📍 Address: Main Market, Deepak Nagar, Delhi - 110001</p>
-  <p style="margin-top:8px;">⏰ Time: Subah 7 Baje se Raat 10 Baje tak</p>
-  <p style="margin-top:8px;">🕐 Delivery: 2-4 Ghante mein</p>
-</div>
+    let cart = [];
+    let qtyMap = Object.fromEntries(products.map(p => [p.id, 1]));
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-links">
-    <a href="#">Home</a>
-    <a href="#products">Products</a>
-    <a href="#offers">Offers</a>
-    <a href="#contact">Contact</a>
-  </div>
-  <p>© 2026 Deepak Kirana Store | Banaya gaya ❤️ ke saath</p>
-</footer>
+    function renderProducts(list) {
+      const root = document.getElementById('products');
+      root.innerHTML = '';
+      if (!list.length) {
+        root.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#666;">Koi product nahi mila.</p>';
+        return;
+      }
 
-<script>
-// =====================
-// PRODUCT DATA
-// =====================
-const products = [
-  // GRAINS
-  { id:1, name:'Basmati Rice', emoji:'🍚', unit:'1 kg', price:80, category:'grains', discount:10 },
-  { id:2, name:'Chawal (Sona Masoori)', emoji:'🌾', unit:'1 kg', price:55, category:'grains', discount:0 },
-  { id:3, name:'Gehun (Wheat)', emoji:'🌾', unit:'1 kg', price:40, category:'grains', discount:10 },
-  { id:4, name:'Atta (Ashirvaad)', emoji:'🫓', unit:'5 kg', price:220, category:'grains', discount:5 },
-  { id:5, name:'Maida', emoji:'🌾', unit:'1 kg', price:35, category:'grains', discount:0 },
-  { id:6, name:'Suji (Rawa)', emoji:'🌾', unit:'500 gm', price:28, category:'grains', discount:0 },
-  { id:7, name:'Moong Dal', emoji:'🫘', unit:'1 kg', price:95, category:'grains', discount:0 },
-  { id:8, name:'Chana Dal', emoji:'🫘', unit:'1 kg', price:85, category:'grains', discount:0 },
-  { id:9, name:'Arhar Dal', emoji:'🫘', unit:'1 kg', price:110, category:'grains', discount:0 },
-  { id:10, name:'Masoor Dal', emoji:'🫘', unit:'1 kg', price:90, category:'grains', discount:0 },
-
-  // OILS
-  { id:11, name:'Sarson Ka Tel', emoji:'🫙', unit:'1 litre', price:130, category:'oils', discount:0 },
-  { id:12, name:'Refined Oil', emoji:'🫙', unit:'1 litre', price:120, category:'oils', discount:5 },
-  { id:13, name:'Desi Ghee', emoji:'🧈', unit:'500 gm', price:280, category:'oils', discount:0 },
-  { id:14, name:'Coconut Oil', emoji:'🥥', unit:'500 ml', price:150, category:'oils', discount:0 },
-
-  // SPICES
-  { id:15, name:'Haldi (Turmeric)', emoji:'🌿', unit:'200 gm', price:45, category:'spices', discount:0 },
-  { id:16, name:'Mirch Powder', emoji:'🌶️', unit:'200 gm', price:50, category:'spices', discount:0 },
-  { id:17, name:'Jeera', emoji:'🌱', unit:'100 gm', price:30, category:'spices', discount:0 },
-  { id:18, name:'Dhaniya Powder', emoji:'🌿', unit:'200 gm', price:40, category:'spices', discount:0 },
-  { id:19, name:'Garam Masala', emoji:'🫙', unit:'100 gm', price:55, category:'spices', discount:0 },
-  { id:20, name:'Namak (Salt)', emoji:'🧂', unit:'1 kg', price:20, category:'spices', discount:0 },
-
-  // DAILY USE
-  { id:21, name:'Cheeni (Sugar)', emoji:'🍬', unit:'1 kg', price:45, category:'daily', discount:0 },
-  { id:22, name:'Chai Patti (Tea)', emoji:'🍵', unit:'250 gm', price:90, category:'daily', discount:0 },
-  { id:23, name:'Doodh (Milk Powder)', emoji:'🥛', unit:'500 gm', price:180, category:'daily', discount:5 },
-  { id:24, name:'Soap (Lifebuoy)', emoji:'🧼', unit:'3 pieces', price:75, category:'daily', discount:0 },
-  { id:25, name:'Detergent', emoji:'🧺', unit:'1 kg', price:120, category:'daily', discount:0 },
-  { id:26, name:'Toothpaste (Colgate)', emoji:'🪥', unit:'150 gm', price:65, category:'daily', discount:10 },
-
-  // SNACKS
-  { id:27, name:'Biscuit (Parle-G)', emoji:'🍪', unit:'400 gm', price:30, category:'snacks', discount:0 },
-  { id:28, name:'Namkeen (Mixture)', emoji:'🍿', unit:'200 gm', price:40, category:'snacks', discount:0 },
-  { id:29, name:'Chips (Lays)', emoji:'🥔', unit:'1 pack', price:20, category:'snacks', discount:0 },
-  { id:30, name:'Popcorn', emoji:'🍿', unit:'200 gm', price:35, category:'snacks', discount:0 },
-];
-
-// =====================
-// STATE
-// =====================
-let cart = [];
-let currentCategory = 'all';
-let quantities = {};
-
-// Init quantities
-products.forEach(p => { quantities[p.id] = 1; });
-
-// =====================
-// RENDER PRODUCTS
-// =====================
-function renderProducts(list) {
-  const grid = document.getElementById('products-grid');
-  const noRes = document.getElementById('no-results');
-  grid.innerHTML = '';
-  if (list.length === 0) {
-    noRes.style.display = 'block';
-    return;
-  }
-  noRes.style.display = 'none';
-  list.forEach(p => {
-    const discountedPrice = p.discount > 0 ? Math.round(p.price * (1 - p.discount/100)) : p.price;
-    const inCart = cart.some(c => c.id === p.id);
-    grid.innerHTML += `
-      <div class="card" id="card-${p.id}">
-        <div class="emoji">${p.emoji}</div>
-        <div class="card-body">
+      list.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="emoji">${p.emoji}</div>
           <h3>${p.name}</h3>
-          <div class="unit">${p.unit}</div>
-          ${p.discount > 0 ? `<div><span class="badge-off">${p.discount}% OFF</span></div><div class="price">₹${discountedPrice} <span style="text-decoration:line-through;font-size:0.8rem;color:#aaa;">₹${p.price}</span></div>` : `<div class="price">₹${p.price}</div>`}
-          <div class="qty-control">
-            <button onclick="changeQty(${p.id}, -1)">−</button>
-            <span id="qty-${p.id}">${quantities[p.id]}</span>
+          <p style="font-size:0.85rem;color:#666;">${p.unit}</p>
+          <p class="price">₹${p.price}</p>
+          <div class="qty-row">
+            <button onclick="changeQty(${p.id}, -1)">-</button>
+            <span id="qty-${p.id}">${qtyMap[p.id]}</span>
             <button onclick="changeQty(${p.id}, 1)">+</button>
           </div>
+          <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+        `;
+        root.appendChild(card);
+      });
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('search').value.toLowerCase().trim();
+      const cat = document.getElementById('category').value;
+      const filtered = products.filter(p => {
+        const catOk = cat === 'all' || p.category === cat;
+        const textOk = p.name.toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+      renderProducts(filtered);
+    }
+
+    function changeQty(id, delta) {
+      qtyMap[id] = Math.max(1, (qtyMap[id] || 1) + delta);
+      const el = document.getElementById(`qty-${id}`);
+      if (el) el.textContent = qtyMap[id];
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+      const qty = qtyMap[id] || 1;
+      const existing = cart.find(i => i.id === id);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ ...product, qty });
+      }
+      qtyMap[id] = 1;
+      updateCart();
+      applyFilters();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(i => i.id !== id);
+      updateCart();
+    }
+
+    function updateCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
+      document.getElementById('cart-count').textContent = count;
+      document.getElementById('total').textContent = total;
+
+      const list = document.getElementById('cart-items');
+      if (!cart.length) {
+        list.innerHTML = '<p style="color:#888;">Cart khali hai.</p>';
+        return;
+      }
+
+      list.innerHTML = cart.map(i => `
+        <div class="cart-item">
+          <div>
+            <strong>${i.name}</strong>
+            <p style="font-size:0.82rem;color:#666;">₹${i.price} x ${i.qty}</p>
+          </div>
+          <div style="text-align:right;">
+            <strong>₹${i.price * i.qty}</strong><br>
+            <button onclick="removeFromCart(${i.id})" style="margin-top:4px;border:none;background:#dc3545;color:#fff;border-radius:6px;padding:4px 7px;cursor:pointer;">Remove</button>
+          </div>
         </div>
-        <button class="add-btn ${inCart ? 'added' : ''}" id="btn-${p.id}" onclick="addToCart(${p.id})">
-          ${inCart ? '✅ Added' : '🛒 Add to Cart'}
-        </button>
-      </div>
-    `;
-  });
-}
+      `).join('');
+    }
 
-// =====================
-// QUANTITY CHANGE
-// =====================
-function changeQty(id, delta) {
-  quantities[id] = Math.max(1, (quantities[id] || 1) + delta);
-  const el = document.getElementById('qty-' + id);
-  if (el) el.innerText = quantities[id];
-}
+    function openCart() {
+      document.getElementById('cart-panel').classList.add('open');
+    }
 
-// =====================
-// FILTER BY CATEGORY
-// =====================
-function filterCat(cat, btn) {
-  currentCategory = cat;
-  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  document.getElementById('search-input').value = '';
-  applyFilter();
-}
+    function closeCart() {
+      document.getElementById('cart-panel').classList.remove('open');
+    }
 
-function searchProducts() {
-  applyFilter();
-}
-
-function applyFilter() {
-  const q = document.getElementById('search-input').value.toLowerCase().trim();
-  let list = products;
-  if (currentCategory !== 'all') {
-    list = list.filter(p => p.category === currentCategory);
-  }
-  if (q) {
-    list = list.filter(p => p.name.toLowerCase().includes(q));
-  }
-  renderProducts(list);
-}
-
-// =====================
-// ADD TO CART
-// =====================
-function addToCart(id) {
-  const p = products.find(x => x.id === id);
-  if (!p) return;
-  const qty = quantities[id] || 1;
-  const price = p.discount > 0 ? Math.round(p.price * (1 - p.discount/100)) : p.price;
-  const existing = cart.find(c => c.id === id);
-  if (existing) {
-    existing.qty += qty;
-    existing.subtotal = existing.qty * price;
-  } else {
-    cart.push({ id, name: p.name, emoji: p.emoji, price, qty, subtotal: price * qty });
-  }
-  // Reset qty
-  quantities[id] = 1;
-  updateCartUI();
-  showNotif(`✅ ${p.name} cart mein add ho gaya!`);
-  // Update button
-  const btn = document.getElementById('btn-' + id);
-  const qtyEl = document.getElementById('qty-' + id);
-  if (btn) { btn.textContent = '✅ Added'; btn.classList.add('added'); }
-  if (qtyEl) qtyEl.innerText = 1;
-}
-
-// =====================
-// REMOVE FROM CART
-// =====================
-function removeFromCart(id) {
-  cart = cart.filter(c => c.id !== id);
-  updateCartUI();
-  renderCartItems();
-  // Reset button
-  const btn = document.getElementById('btn-' + id);
-  if (btn) { btn.textContent = '🛒 Add to Cart'; btn.classList.remove('added'); }
-}
-
-// =====================
-// UPDATE CART COUNT & TOTAL
-// =====================
-function updateCartUI() {
-  const totalItems = cart.reduce((s, c) => s + c.qty, 0);
-  document.getElementById('cart-count').innerText = totalItems;
-  const totalAmt = cart.reduce((s, c) => s + c.subtotal, 0);
-  document.getElementById('total').innerText = totalAmt;
-  renderCartItems();
-}
-
-// =====================
-// RENDER CART ITEMS
-// =====================
-function renderCartItems() {
-  const list = document.getElementById('cart-list');
-  if (cart.length === 0) {
-    list.innerHTML = '<div class="cart-empty"><span>🛒</span>Cart khali hai! Kuch add karein.</div>';
-    return;
-  }
-  list.innerHTML = cart.map(c => `
-    <div class="cart-item">
-      <div class="ci-emoji">${c.emoji}</div>
-      <div class="ci-info">
-        <strong>${c.name}</strong>
-        <span>₹${c.price} × ${c.qty}</span>
-      </div>
-      <div class="ci-price">₹${c.subtotal}</div>
-      <button class="ci-remove" onclick="removeFromCart(${c.id})">✕</button>
-    </div>
-  `).join('');
-}
-
-// =====================
-// OPEN / CLOSE CART
-// =====================
-function openCart() {
-  document.getElementById('cart-sidebar').classList.add('open');
-  document.getElementById('overlay').classList.add('open');
-}
-
-function closeCart() {
-  document.getElementById('cart-sidebar').classList.remove('open');
-  document.getElementById('overlay').classList.remove('open');
-}
-
-// =====================
-// NOTIFICATION
-// =====================
-function showNotif(msg) {
-  const el = document.getElementById('notif');
-  el.innerText = msg;
-  el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 2500);
-}
-
-// =====================
-// PAY NOW (Razorpay)
-// =====================
-function payNow() {
-  const total = cart.reduce((s, c) => s + c.subtotal, 0);
-  if (total === 0) {
-    alert('Cart khali hai! Pehle kuch add karein.');
-    return;
-  }
-  var options = {
-    "key": "YOUR_RAZORPAY_KEY_ID",
-    "amount": total * 100,
-    "currency": "INR",
-    "name": "Deepak Kirana Store",
-    "description": "Grocery Payment",
-    "image": "https://via.placeholder.com/150/0a7c2f/ffffff?text=DKS",
-    "handler": function(response) {
-      alert("🎉 Payment Successful!\nPayment ID: " + response.razorpay_payment_id + "\nDhanyawaad! Aapka order jald deliver hoga.");
+    function checkout() {
+      const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
+      if (!total) {
+        alert('Cart mein product add karein.');
+        return;
+      }
+      alert(`Order placed successfully! Total: ₹${total}`);
       cart = [];
-      quantities = {};
-      products.forEach(p => { quantities[p.id] = 1; });
-      updateCartUI();
+      updateCart();
       closeCart();
-      applyFilter();
-    },
-    "prefill": {
-      "name": "Customer",
-      "email": "customer@example.com",
-      "contact": "8448648910"
-    },
-    "theme": { "color": "#0a7c2f" }
-  };
-  var rzp = new Razorpay(options);
-  rzp.open();
-}
+    }
 
-// =====================
-// INIT
-// =====================
-renderProducts(products);
-</script>
-
+    renderProducts(products);
+    updateCart();
+  </script>
 </body>
 </html>
