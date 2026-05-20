@@ -25,6 +25,9 @@
     flex-wrap: wrap;
     gap: 10px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 500;
   }
   header .logo {
     display: flex;
@@ -34,6 +37,22 @@
   header .logo span { font-size: 2rem; }
   header h1 { font-size: 1.5rem; }
   header p { font-size: 0.8rem; opacity: 0.85; }
+
+  .header-right { display: flex; align-items: center; gap: 10px; }
+
+  /* USER BUTTON */
+  #user-btn {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255,255,255,0.4);
+    transition: background 0.3s;
+  }
+  #user-btn:hover { background: rgba(255,255,255,0.35); }
 
   /* CART BADGE */
   #cart-icon {
@@ -64,6 +83,7 @@
     border-radius: 5px;
     transition: background 0.2s;
     font-size: 0.95rem;
+    cursor: pointer;
   }
   nav a:hover, nav a.active { background: #0a7c2f; color: white; }
 
@@ -228,7 +248,7 @@
     display: none;
     position: fixed;
     top: 0; right: 0;
-    width: 340px;
+    width: 360px;
     max-width: 100vw;
     height: 100vh;
     background: white;
@@ -277,27 +297,88 @@
   }
   .cart-empty { text-align: center; padding: 40px 20px; color: #aaa; font-size: 1rem; }
   .cart-empty span { font-size: 3rem; display: block; margin-bottom: 10px; }
+
+  /* COUPON BOX */
+  .coupon-box {
+    padding: 10px 15px;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 8px;
+  }
+  .coupon-box input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    outline: none;
+    text-transform: uppercase;
+  }
+  .coupon-box input:focus { border-color: #0a7c2f; }
+  .coupon-box button {
+    background: #0a7c2f;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: bold;
+  }
+  .coupon-box button:hover { background: #085e24; }
+  #coupon-msg { padding: 0 15px 8px; font-size: 0.85rem; }
+  #coupon-msg.success { color: #0a7c2f; }
+  #coupon-msg.error { color: #ff4d4d; }
+
   #cart-sidebar .cart-footer { padding: 15px 20px; border-top: 1px solid #eee; }
   #cart-sidebar .cart-footer .total-row {
     display: flex;
     justify-content: space-between;
-    font-size: 1.1rem;
-    font-weight: bold;
-    margin-bottom: 12px;
+    font-size: 1rem;
+    margin-bottom: 6px;
   }
+  #cart-sidebar .cart-footer .total-row.grand {
+    font-size: 1.15rem;
+    font-weight: bold;
+    border-top: 1px dashed #ccc;
+    padding-top: 8px;
+    margin-top: 4px;
+  }
+  #cart-sidebar .cart-footer .discount-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: #0a7c2f;
+    margin-bottom: 6px;
+  }
+
+  .pay-buttons { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
   #pay-btn {
     width: 100%;
     background: orange;
     color: white;
     border: none;
-    padding: 14px;
+    padding: 13px;
     border-radius: 10px;
-    font-size: 1.1rem;
+    font-size: 1rem;
     cursor: pointer;
     font-weight: bold;
     transition: background 0.3s;
   }
   #pay-btn:hover { background: #e08800; }
+  #whatsapp-btn {
+    width: 100%;
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+  }
+  #whatsapp-btn:hover { background: #1da851; }
 
   /* OVERLAY */
   #overlay {
@@ -308,6 +389,158 @@
     z-index: 999;
   }
   #overlay.open { display: block; }
+
+  /* MODAL BASE */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal.open { display: flex; }
+  .modal-box {
+    background: white;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .modal-header {
+    background: linear-gradient(135deg, #01210b, #0a7c2f);
+    color: white;
+    padding: 20px;
+    border-radius: 16px 16px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .modal-header h2 { font-size: 1.2rem; }
+  .modal-header button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.4rem;
+    cursor: pointer;
+  }
+  .modal-body { padding: 20px; }
+  .modal-body label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 4px;
+    margin-top: 14px;
+  }
+  .modal-body label:first-child { margin-top: 0; }
+  .modal-body input, .modal-body textarea, .modal-body select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: inherit;
+  }
+  .modal-body input:focus, .modal-body textarea:focus, .modal-body select:focus {
+    border-color: #0a7c2f;
+  }
+  .modal-body textarea { resize: vertical; min-height: 70px; }
+  .modal-btn {
+    width: 100%;
+    background: #0a7c2f;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 18px;
+    transition: background 0.2s;
+  }
+  .modal-btn:hover { background: #085e24; }
+  .modal-btn.secondary {
+    background: #eee;
+    color: #333;
+    margin-top: 8px;
+  }
+  .modal-btn.secondary:hover { background: #ddd; }
+  .modal-tabs {
+    display: flex;
+    border-bottom: 2px solid #eee;
+    margin-bottom: 16px;
+  }
+  .modal-tab {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    color: #888;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+  }
+  .modal-tab.active { color: #0a7c2f; border-bottom-color: #0a7c2f; }
+
+  /* ORDER HISTORY */
+  .order-card {
+    background: #f9fff9;
+    border: 1px solid #c8e6c9;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .order-card .order-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .order-card .order-id { font-size: 0.8rem; color: #888; }
+  .order-card .order-status {
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+  }
+  .status-delivered { background: #e8f5e9; color: #0a7c2f; }
+  .status-pending { background: #fff3e0; color: #e65100; }
+  .status-processing { background: #e3f2fd; color: #1565c0; }
+  .order-card .order-items { font-size: 0.85rem; color: #555; margin-bottom: 6px; }
+  .order-card .order-total { font-weight: bold; color: #0a7c2f; font-size: 0.95rem; }
+  .order-card .order-date { font-size: 0.78rem; color: #aaa; }
+
+  /* CHECKOUT MODAL */
+  .checkout-summary {
+    background: #f9fff9;
+    border: 1px solid #c8e6c9;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+    max-height: 150px;
+    overflow-y: auto;
+  }
+  .checkout-summary .cs-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    padding: 3px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .checkout-summary .cs-item:last-child { border-bottom: none; }
 
   /* OFFERS BANNER */
   .offers-banner {
@@ -331,9 +564,10 @@
     padding: 12px 25px;
     border-radius: 30px;
     font-size: 0.95rem;
-    z-index: 2000;
+    z-index: 3000;
     transition: transform 0.4s;
     box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    white-space: nowrap;
   }
   #notif.show { transform: translateX(-50%) translateY(0); }
 
@@ -360,11 +594,36 @@
   }
   .no-results span { font-size: 3rem; display: block; margin-bottom: 10px; }
 
+  /* WELCOME BANNER */
+  .welcome-bar {
+    background: #e8f5e9;
+    border-bottom: 1px solid #c8e6c9;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    color: #0a7c2f;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .welcome-bar.show { display: flex; }
+
+  /* DELIVERY INFO */
+  .delivery-info {
+    background: #fff3e0;
+    border: 1px solid #ffe0b2;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    color: #e65100;
+    margin-bottom: 14px;
+  }
+
   @media (max-width: 480px) {
     header h1 { font-size: 1.2rem; }
     .hero h2 { font-size: 1.3rem; }
     .card { width: 160px; }
     #cart-sidebar { width: 100vw; }
+    #notif { font-size: 0.82rem; padding: 10px 18px; }
   }
 </style>
 </head>
@@ -384,10 +643,19 @@
       <p>📍 Apke Mohalle Ki Dukaan</p>
     </div>
   </div>
-  <button id="cart-icon" onclick="openCart()">
-    🛒 Cart <span id="cart-count">0</span>
-  </button>
+  <div class="header-right">
+    <button id="user-btn" onclick="openUserModal()">👤 Login</button>
+    <button id="cart-icon" onclick="openCart()">
+      🛒 Cart <span id="cart-count">0</span>
+    </button>
+  </div>
 </header>
+
+<!-- WELCOME BAR -->
+<div class="welcome-bar" id="welcome-bar">
+  <span id="welcome-msg">👋 Swagat hai!</span>
+  <span style="cursor:pointer;color:#888;font-size:0.8rem;" onclick="logout()">Logout</span>
+</div>
 
 <!-- NAV -->
 <nav>
@@ -395,6 +663,7 @@
   <a href="#products" onclick="filterCat('all')">🛍️ Products</a>
   <a href="#offers">🎁 Offers</a>
   <a href="#contact">📞 Contact</a>
+  <a href="#" onclick="openOrderHistory()">📦 My Orders</a>
 </nav>
 
 <!-- HERO -->
@@ -450,17 +719,145 @@
       Cart khali hai! Kuch add karein.
     </div>
   </div>
+
+  <!-- COUPON -->
+  <div class="coupon-box">
+    <input type="text" id="coupon-input" placeholder="Coupon Code Daalen" />
+    <button onclick="applyCoupon()">Apply</button>
+  </div>
+  <div id="coupon-msg"></div>
+
   <div class="cart-footer">
     <div class="total-row">
+      <span>Subtotal:</span>
+      <span>₹<span id="subtotal-amt">0</span></span>
+    </div>
+    <div class="total-row discount-row" id="discount-row" style="display:none;">
+      <span>Discount (<span id="discount-label"></span>):</span>
+      <span>-₹<span id="discount-amt">0</span></span>
+    </div>
+    <div class="total-row">
+      <span>Delivery:</span>
+      <span id="delivery-charge">🆓 Free</span>
+    </div>
+    <div class="total-row grand">
       <span>Kul Total:</span>
       <span>₹<span id="total">0</span></span>
     </div>
-    <button id="pay-btn" onclick="payNow()">💳 Abhi Pay Karein</button>
+    <div class="pay-buttons">
+      <button id="pay-btn" onclick="openCheckout()">💳 Checkout Karein</button>
+      <button id="whatsapp-btn" onclick="orderOnWhatsApp()">💬 WhatsApp par Order Karein</button>
+    </div>
   </div>
 </div>
 
 <!-- NOTIFICATION -->
 <div id="notif">✅ Item cart mein add ho gaya!</div>
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- USER MODAL (Login / Register) -->
+<div class="modal" id="user-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="user-modal-title">👤 Login / Register</h2>
+      <button onclick="closeModal('user-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <div class="modal-tab active" id="tab-login" onclick="switchTab('login')">Login</div>
+        <div class="modal-tab" id="tab-register" onclick="switchTab('register')">Register</div>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="login-form">
+        <label>📱 Phone Number</label>
+        <input type="tel" id="login-phone" placeholder="10 digit phone number" maxlength="10" />
+        <label>🔑 Password</label>
+        <input type="password" id="login-pass" placeholder="Password daalen" />
+        <button class="modal-btn" onclick="doLogin()">🔓 Login Karein</button>
+        <button class="modal-btn secondary" onclick="switchTab('register')">Naya Account Banayein →</button>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="register-form" style="display:none;">
+        <label>👤 Poora Naam</label>
+        <input type="text" id="reg-name" placeholder="Apna naam daalen" />
+        <label>📱 Phone Number</label>
+        <input type="tel" id="reg-phone" placeholder="10 digit phone number" maxlength="10" />
+        <label>🔑 Password</label>
+        <input type="password" id="reg-pass" placeholder="Password banayein" />
+        <label>📍 Delivery Address</label>
+        <textarea id="reg-address" placeholder="Ghar ka pura address daalen..."></textarea>
+        <button class="modal-btn" onclick="doRegister()">✅ Register Karein</button>
+        <button class="modal-btn secondary" onclick="switchTab('login')">← Pehle se Account hai? Login Karein</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkout-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>🛍️ Order Confirm Karein</h2>
+      <button onclick="closeModal('checkout-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <h3 style="margin-bottom:10px;font-size:1rem;color:#0a7c2f;">📋 Order Summary</h3>
+      <div class="checkout-summary" id="checkout-summary"></div>
+
+      <div class="delivery-info">
+        🛵 Delivery Time: 2-4 Ghante | Free Delivery ₹500+ par
+      </div>
+
+      <label>👤 Naam</label>
+      <input type="text" id="co-name" placeholder="Aapka naam" />
+      <label>📱 Phone</label>
+      <input type="tel" id="co-phone" placeholder="10 digit phone" maxlength="10" />
+      <label>📍 Delivery Address</label>
+      <textarea id="co-address" placeholder="Ghar ka pura address..."></textarea>
+      <label>🏙️ Sheher / Area</label>
+      <input type="text" id="co-area" placeholder="e.g. Laxmi Nagar, Delhi" />
+      <label>💳 Payment Method</label>
+      <select id="co-payment">
+        <option value="razorpay">💳 Online Payment (Razorpay)</option>
+        <option value="cod">💵 Cash on Delivery</option>
+        <option value="whatsapp">💬 WhatsApp Order</option>
+      </select>
+
+      <div style="background:#f9fff9;border:1px solid #c8e6c9;border-radius:8px;padding:10px;margin-top:14px;font-size:0.9rem;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+          <span>Subtotal:</span><span>₹<span id="co-subtotal">0</span></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;color:#0a7c2f;" id="co-discount-row" style="display:none;">
+          <span>Discount:</span><span>-₹<span id="co-discount">0</span></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-weight:bold;font-size:1rem;border-top:1px dashed #ccc;padding-top:6px;margin-top:4px;">
+          <span>Total:</span><span>₹<span id="co-total">0</span></span>
+        </div>
+      </div>
+
+      <button class="modal-btn" onclick="placeOrder()">✅ Order Place Karein</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER HISTORY MODAL -->
+<div class="modal" id="orders-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>📦 Mere Orders</h2>
+      <button onclick="closeModal('orders-modal')">✕</button>
+    </div>
+    <div class="modal-body" id="orders-body">
+      <div style="text-align:center;padding:30px;color:#aaa;">
+        <span style="font-size:3rem;display:block;margin-bottom:10px;">📦</span>
+        Koi order nahi mila.
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- OFFERS SECTION -->
 <div id="offers" style="background:white;margin:20px;border-radius:14px;padding:20px;box-shadow:0 3px 12px rgba(0,0,0,0.1);">
@@ -478,6 +875,10 @@
       <strong>🎉 NEWUSER20</strong><br>
       <span style="font-size:0.85rem;color:#888;">Pehli baar 20% OFF</span>
     </div>
+    <div style="background:#e8eaf6;border:2px dashed #3949ab;border-radius:10px;padding:15px;flex:1;min-width:200px;">
+      <strong>🛒 SAVE50</strong><br>
+      <span style="font-size:0.85rem;color:#888;">₹50 OFF ₹300+ order par</span>
+    </div>
   </div>
 </div>
 
@@ -488,6 +889,7 @@
   <p style="margin-top:8px;">📍 Address: Main Market, Deepak Nagar, Delhi - 110001</p>
   <p style="margin-top:8px;">⏰ Time: Subah 7 Baje se Raat 10 Baje tak</p>
   <p style="margin-top:8px;">🕐 Delivery: 2-4 Ghante mein</p>
+  <p style="margin-top:8px;">💬 WhatsApp: <a href="https://wa.me/918448648910" target="_blank" style="color:#25D366;font-weight:bold;">8448648910 par Message Karein</a></p>
 </div>
 
 <!-- FOOTER -->
@@ -517,13 +919,11 @@ const products = [
   { id:8, name:'Chana Dal', emoji:'🫘', unit:'1 kg', price:85, category:'grains', discount:0 },
   { id:9, name:'Arhar Dal', emoji:'🫘', unit:'1 kg', price:110, category:'grains', discount:0 },
   { id:10, name:'Masoor Dal', emoji:'🫘', unit:'1 kg', price:90, category:'grains', discount:0 },
-
   // OILS
   { id:11, name:'Sarson Ka Tel', emoji:'🫙', unit:'1 litre', price:130, category:'oils', discount:0 },
   { id:12, name:'Refined Oil', emoji:'🫙', unit:'1 litre', price:120, category:'oils', discount:5 },
   { id:13, name:'Desi Ghee', emoji:'🧈', unit:'500 gm', price:280, category:'oils', discount:0 },
   { id:14, name:'Coconut Oil', emoji:'🥥', unit:'500 ml', price:150, category:'oils', discount:0 },
-
   // SPICES
   { id:15, name:'Haldi (Turmeric)', emoji:'🌿', unit:'200 gm', price:45, category:'spices', discount:0 },
   { id:16, name:'Mirch Powder', emoji:'🌶️', unit:'200 gm', price:50, category:'spices', discount:0 },
@@ -531,7 +931,6 @@ const products = [
   { id:18, name:'Dhaniya Powder', emoji:'🌿', unit:'200 gm', price:40, category:'spices', discount:0 },
   { id:19, name:'Garam Masala', emoji:'🫙', unit:'100 gm', price:55, category:'spices', discount:0 },
   { id:20, name:'Namak (Salt)', emoji:'🧂', unit:'1 kg', price:20, category:'spices', discount:0 },
-
   // DAILY USE
   { id:21, name:'Cheeni (Sugar)', emoji:'🍬', unit:'1 kg', price:45, category:'daily', discount:0 },
   { id:22, name:'Chai Patti (Tea)', emoji:'🍵', unit:'250 gm', price:90, category:'daily', discount:0 },
@@ -539,7 +938,6 @@ const products = [
   { id:24, name:'Soap (Lifebuoy)', emoji:'🧼', unit:'3 pieces', price:75, category:'daily', discount:0 },
   { id:25, name:'Detergent', emoji:'🧺', unit:'1 kg', price:120, category:'daily', discount:0 },
   { id:26, name:'Toothpaste (Colgate)', emoji:'🪥', unit:'150 gm', price:65, category:'daily', discount:10 },
-
   // SNACKS
   { id:27, name:'Biscuit (Parle-G)', emoji:'🍪', unit:'400 gm', price:30, category:'snacks', discount:0 },
   { id:28, name:'Namkeen (Mixture)', emoji:'🍿', unit:'200 gm', price:40, category:'snacks', discount:0 },
@@ -548,11 +946,37 @@ const products = [
 ];
 
 // =====================
+// COUPONS
+// =====================
+const COUPONS = {
+  'GRAIN500':  { type:'percent', value:10, desc:'10% OFF' },
+  'NEWUSER20': { type:'percent', value:20, desc:'20% OFF' },
+  'SAVE50':    { type:'flat',    value:50, desc:'₹50 OFF' },
+  'FREEDEL':   { type:'delivery', value:0, desc:'Free Delivery' },
+};
+
+// =====================
 // STATE
 // =====================
 let cart = [];
 let currentCategory = 'all';
 let quantities = {};
+let appliedCoupon = null;
+let currentUser = null;
+
+// Load from localStorage
+function loadState() {
+  try {
+    const u = localStorage.getItem('dks_user');
+    if (u) { currentUser = JSON.parse(u); updateUserUI(); }
+    const c = localStorage.getItem('dks_cart');
+    if (c) { cart = JSON.parse(c); }
+  } catch(e) {}
+}
+
+function saveCart() {
+  localStorage.setItem('dks_cart', JSON.stringify(cart));
+}
 
 // Init quantities
 products.forEach(p => { quantities[p.id] = 1; });
@@ -578,7 +1002,9 @@ function renderProducts(list) {
         <div class="card-body">
           <h3>${p.name}</h3>
           <div class="unit">${p.unit}</div>
-          ${p.discount > 0 ? `<div><span class="badge-off">${p.discount}% OFF</span></div><div class="price">₹${discountedPrice} <span style="text-decoration:line-through;font-size:0.8rem;color:#aaa;">₹${p.price}</span></div>` : `<div class="price">₹${p.price}</div>`}
+          ${p.discount > 0
+            ? `<div><span class="badge-off">${p.discount}% OFF</span></div><div class="price">₹${discountedPrice} <span style="text-decoration:line-through;font-size:0.8rem;color:#aaa;">₹${p.price}</span></div>`
+            : `<div class="price">₹${p.price}</div>`}
           <div class="qty-control">
             <button onclick="changeQty(${p.id}, -1)">−</button>
             <span id="qty-${p.id}">${quantities[p.id]}</span>
@@ -613,9 +1039,7 @@ function filterCat(cat, btn) {
   applyFilter();
 }
 
-function searchProducts() {
-  applyFilter();
-}
+function searchProducts() { applyFilter(); }
 
 function applyFilter() {
   const q = document.getElementById('search-input').value.toLowerCase().trim();
@@ -644,11 +1068,10 @@ function addToCart(id) {
   } else {
     cart.push({ id, name: p.name, emoji: p.emoji, price, qty, subtotal: price * qty });
   }
-  // Reset qty
   quantities[id] = 1;
+  saveCart();
   updateCartUI();
   showNotif(`✅ ${p.name} cart mein add ho gaya!`);
-  // Update button
   const btn = document.getElementById('btn-' + id);
   const qtyEl = document.getElementById('qty-' + id);
   if (btn) { btn.textContent = '✅ Added'; btn.classList.add('added'); }
@@ -660,11 +1083,38 @@ function addToCart(id) {
 // =====================
 function removeFromCart(id) {
   cart = cart.filter(c => c.id !== id);
+  saveCart();
   updateCartUI();
   renderCartItems();
-  // Reset button
   const btn = document.getElementById('btn-' + id);
   if (btn) { btn.textContent = '🛒 Add to Cart'; btn.classList.remove('added'); }
+}
+
+// =====================
+// COUPON
+// =====================
+function applyCoupon() {
+  const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+  const msgEl = document.getElementById('coupon-msg');
+  if (!code) { msgEl.textContent = '⚠️ Coupon code daalen.'; msgEl.className = 'error'; return; }
+  if (COUPONS[code]) {
+    appliedCoupon = { code, ...COUPONS[code] };
+    msgEl.textContent = `✅ Coupon "${code}" apply ho gaya! (${COUPONS[code].desc})`;
+    msgEl.className = 'success';
+    updateCartUI();
+  } else {
+    appliedCoupon = null;
+    msgEl.textContent = '❌ Galat coupon code. Dobara try karein.';
+    msgEl.className = 'error';
+    updateCartUI();
+  }
+}
+
+function calcDiscount(subtotal) {
+  if (!appliedCoupon) return 0;
+  if (appliedCoupon.type === 'percent') return Math.round(subtotal * appliedCoupon.value / 100);
+  if (appliedCoupon.type === 'flat') return Math.min(appliedCoupon.value, subtotal);
+  return 0;
 }
 
 // =====================
@@ -673,8 +1123,28 @@ function removeFromCart(id) {
 function updateCartUI() {
   const totalItems = cart.reduce((s, c) => s + c.qty, 0);
   document.getElementById('cart-count').innerText = totalItems;
-  const totalAmt = cart.reduce((s, c) => s + c.subtotal, 0);
-  document.getElementById('total').innerText = totalAmt;
+
+  const subtotal = cart.reduce((s, c) => s + c.subtotal, 0);
+  document.getElementById('subtotal-amt').innerText = subtotal;
+
+  const discount = calcDiscount(subtotal);
+  const discountRow = document.getElementById('discount-row');
+  if (discount > 0) {
+    discountRow.style.display = 'flex';
+    document.getElementById('discount-label').innerText = appliedCoupon.code;
+    document.getElementById('discount-amt').innerText = discount;
+  } else {
+    discountRow.style.display = 'none';
+  }
+
+  const deliveryEl = document.getElementById('delivery-charge');
+  const freeDelivery = subtotal >= 500 || (appliedCoupon && appliedCoupon.type === 'delivery');
+  deliveryEl.textContent = freeDelivery ? '🆓 Free' : '₹30';
+  const deliveryCharge = freeDelivery ? 0 : (subtotal > 0 ? 30 : 0);
+
+  const total = subtotal - discount + deliveryCharge;
+  document.getElementById('total').innerText = total;
+
   renderCartItems();
 }
 
@@ -707,10 +1177,288 @@ function openCart() {
   document.getElementById('cart-sidebar').classList.add('open');
   document.getElementById('overlay').classList.add('open');
 }
-
 function closeCart() {
   document.getElementById('cart-sidebar').classList.remove('open');
   document.getElementById('overlay').classList.remove('open');
+}
+
+// =====================
+// MODALS
+// =====================
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// =====================
+// USER AUTH
+// =====================
+function openUserModal() {
+  if (currentUser) {
+    openOrderHistory();
+  } else {
+    openModal('user-modal');
+  }
+}
+
+function switchTab(tab) {
+  document.getElementById('login-form').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('register-form').style.display = tab === 'register' ? 'block' : 'none';
+  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+}
+
+function doLogin() {
+  const phone = document.getElementById('login-phone').value.trim();
+  const pass = document.getElementById('login-pass').value.trim();
+  if (!phone || phone.length !== 10) { showNotif('⚠️ Sahi phone number daalen!'); return; }
+  if (!pass) { showNotif('⚠️ Password daalen!'); return; }
+
+  // Check registered users
+  const users = JSON.parse(localStorage.getItem('dks_users') || '[]');
+  const user = users.find(u => u.phone === phone && u.pass === pass);
+  if (!user) { showNotif('❌ Phone ya password galat hai!'); return; }
+
+  currentUser = user;
+  localStorage.setItem('dks_user', JSON.stringify(user));
+  updateUserUI();
+  closeModal('user-modal');
+  showNotif(`🎉 Welcome back, ${user.name}!`);
+}
+
+function doRegister() {
+  const name = document.getElementById('reg-name').value.trim();
+  const phone = document.getElementById('reg-phone').value.trim();
+  const pass = document.getElementById('reg-pass').value.trim();
+  const address = document.getElementById('reg-address').value.trim();
+
+  if (!name) { showNotif('⚠️ Naam daalen!'); return; }
+  if (!phone || phone.length !== 10) { showNotif('⚠️ Sahi phone number daalen!'); return; }
+  if (!pass || pass.length < 4) { showNotif('⚠️ Password kam se kam 4 characters ka hona chahiye!'); return; }
+
+  const users = JSON.parse(localStorage.getItem('dks_users') || '[]');
+  if (users.find(u => u.phone === phone)) { showNotif('⚠️ Yeh phone number pehle se registered hai!'); return; }
+
+  const newUser = { name, phone, pass, address, orders: [] };
+  users.push(newUser);
+  localStorage.setItem('dks_users', JSON.stringify(users));
+
+  currentUser = newUser;
+  localStorage.setItem('dks_user', JSON.stringify(newUser));
+  updateUserUI();
+  closeModal('user-modal');
+  showNotif(`🎉 Welcome, ${name}! Account ban gaya!`);
+}
+
+function updateUserUI() {
+  const btn = document.getElementById('user-btn');
+  const bar = document.getElementById('welcome-bar');
+  if (currentUser) {
+    btn.textContent = `👤 ${currentUser.name.split(' ')[0]}`;
+    document.getElementById('welcome-msg').textContent = `👋 Swagat hai, ${currentUser.name}!`;
+    bar.classList.add('show');
+  } else {
+    btn.textContent = '👤 Login';
+    bar.classList.remove('show');
+  }
+}
+
+function logout() {
+  currentUser = null;
+  localStorage.removeItem('dks_user');
+  updateUserUI();
+  showNotif('👋 Aap logout ho gaye!');
+}
+
+// =====================
+// ORDER HISTORY
+// =====================
+function openOrderHistory() {
+  if (!currentUser) {
+    openModal('user-modal');
+    showNotif('⚠️ Pehle login karein!');
+    return;
+  }
+  const users = JSON.parse(localStorage.getItem('dks_users') || '[]');
+  const user = users.find(u => u.phone === currentUser.phone);
+  const orders = (user && user.orders) ? user.orders : [];
+  const body = document.getElementById('orders-body');
+
+  if (orders.length === 0) {
+    body.innerHTML = `<div style="text-align:center;padding:30px;color:#aaa;"><span style="font-size:3rem;display:block;margin-bottom:10px;">📦</span>Abhi tak koi order nahi kiya.</div>`;
+  } else {
+    body.innerHTML = [...orders].reverse().map(o => `
+      <div class="order-card">
+        <div class="order-meta">
+          <span class="order-id">Order #${o.id}</span>
+          <span class="order-status status-${o.status}">${o.statusText}</span>
+        </div>
+        <div class="order-items">${o.items}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="order-total">₹${o.total}</span>
+          <span class="order-date">${o.date}</span>
+        </div>
+        <div style="font-size:0.8rem;color:#888;margin-top:4px;">📍 ${o.address}</div>
+      </div>
+    `).join('');
+  }
+  openModal('orders-modal');
+}
+
+// =====================
+// CHECKOUT
+// =====================
+function openCheckout() {
+  if (cart.length === 0) { showNotif('⚠️ Cart khali hai!'); return; }
+  closeCart();
+
+  // Fill summary
+  const summary = document.getElementById('checkout-summary');
+  summary.innerHTML = cart.map(c => `
+    <div class="cs-item">
+      <span>${c.emoji} ${c.name} × ${c.qty}</span>
+      <span>₹${c.subtotal}</span>
+    </div>
+  `).join('');
+
+  const subtotal = cart.reduce((s, c) => s + c.subtotal, 0);
+  const discount = calcDiscount(subtotal);
+  const freeDelivery = subtotal >= 500 || (appliedCoupon && appliedCoupon.type === 'delivery');
+  const deliveryCharge = freeDelivery ? 0 : 30;
+  const total = subtotal - discount + deliveryCharge;
+
+  document.getElementById('co-subtotal').innerText = subtotal;
+  document.getElementById('co-discount').innerText = discount;
+  document.getElementById('co-total').innerText = total;
+
+  const coDiscRow = document.getElementById('co-discount-row');
+  if (coDiscRow) coDiscRow.style.display = discount > 0 ? 'flex' : 'none';
+
+  // Pre-fill if logged in
+  if (currentUser) {
+    document.getElementById('co-name').value = currentUser.name || '';
+    document.getElementById('co-phone').value = currentUser.phone || '';
+    document.getElementById('co-address').value = currentUser.address || '';
+  }
+
+  openModal('checkout-modal');
+}
+
+function placeOrder() {
+  const name = document.getElementById('co-name').value.trim();
+  const phone = document.getElementById('co-phone').value.trim();
+  const address = document.getElementById('co-address').value.trim();
+  const area = document.getElementById('co-area').value.trim();
+  const payment = document.getElementById('co-payment').value;
+
+  if (!name) { showNotif('⚠️ Naam daalen!'); return; }
+  if (!phone || phone.length !== 10) { showNotif('⚠️ Sahi phone number daalen!'); return; }
+  if (!address) { showNotif('⚠️ Delivery address daalen!'); return; }
+
+  const subtotal = cart.reduce((s, c) => s + c.subtotal, 0);
+  const discount = calcDiscount(subtotal);
+  const freeDelivery = subtotal >= 500 || (appliedCoupon && appliedCoupon.type === 'delivery');
+  const deliveryCharge = freeDelivery ? 0 : 30;
+  const total = subtotal - discount + deliveryCharge;
+
+  if (payment === 'razorpay') {
+    closeModal('checkout-modal');
+    doRazorpay(total, name, phone, address + (area ? ', ' + area : ''));
+  } else if (payment === 'whatsapp') {
+    closeModal('checkout-modal');
+    sendWhatsAppOrder(name, phone, address + (area ? ', ' + area : ''), total);
+  } else {
+    // COD
+    saveOrder(name, phone, address + (area ? ', ' + area : ''), total, 'pending', '⏳ Pending');
+    closeModal('checkout-modal');
+    cart = [];
+    saveCart();
+    updateCartUI();
+    applyFilter();
+    showNotif('🎉 Order place ho gaya! Jald deliver hoga.');
+  }
+}
+
+function saveOrder(name, phone, address, total, status, statusText) {
+  if (!currentUser) return;
+  const orderId = 'DKS' + Date.now().toString().slice(-6);
+  const itemsStr = cart.map(c => `${c.name}×${c.qty}`).join(', ');
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('hi-IN') + ' ' + now.toLocaleTimeString('hi-IN', {hour:'2-digit', minute:'2-digit'});
+
+  const order = {
+    id: orderId,
+    items: itemsStr,
+    total,
+    address,
+    status,
+    statusText,
+    date: dateStr
+  };
+
+  const users = JSON.parse(localStorage.getItem('dks_users') || '[]');
+  const idx = users.findIndex(u => u.phone === currentUser.phone);
+  if (idx !== -1) {
+    if (!users[idx].orders) users[idx].orders = [];
+    users[idx].orders.push(order);
+    localStorage.setItem('dks_users', JSON.stringify(users));
+    currentUser = users[idx];
+    localStorage.setItem('dks_user', JSON.stringify(currentUser));
+  }
+}
+
+// =====================
+// RAZORPAY
+// =====================
+function doRazorpay(total, name, phone, address) {
+  var options = {
+    "key": "YOUR_RAZORPAY_KEY_ID",
+    "amount": total * 100,
+    "currency": "INR",
+    "name": "Deepak Kirana Store",
+    "description": "Grocery Payment",
+    "image": "https://via.placeholder.com/150/0a7c2f/ffffff?text=DKS",
+    "handler": function(response) {
+      saveOrder(name, phone, address, total, 'processing', '🔄 Processing');
+      cart = [];
+      appliedCoupon = null;
+      saveCart();
+      updateCartUI();
+      applyFilter();
+      alert("🎉 Payment Successful!\nPayment ID: " + response.razorpay_payment_id + "\nDhanyawaad! Aapka order jald deliver hoga.");
+    },
+    "prefill": { "name": name, "contact": phone },
+    "theme": { "color": "#0a7c2f" }
+  };
+  var rzp = new Razorpay(options);
+  rzp.open();
+}
+
+// =====================
+// WHATSAPP ORDER
+// =====================
+function orderOnWhatsApp() {
+  if (cart.length === 0) { showNotif('⚠️ Cart khali hai!'); return; }
+  const subtotal = cart.reduce((s, c) => s + c.subtotal, 0);
+  const discount = calcDiscount(subtotal);
+  const freeDelivery = subtotal >= 500 || (appliedCoupon && appliedCoupon.type === 'delivery');
+  const deliveryCharge = freeDelivery ? 0 : 30;
+  const total = subtotal - discount + deliveryCharge;
+  sendWhatsAppOrder('', '', '', total);
+}
+
+function sendWhatsAppOrder(name, phone, address, total) {
+  let msg = '🛒 *Deepak Kirana Store - Naya Order*\n\n';
+  msg += '*Items:*\n';
+  cart.forEach(c => { msg += `• ${c.emoji} ${c.name} × ${c.qty} = ₹${c.subtotal}\n`; });
+  msg += `\n*Subtotal:* ₹${cart.reduce((s,c)=>s+c.subtotal,0)}`;
+  if (appliedCoupon) msg += `\n*Coupon (${appliedCoupon.code}):* -₹${calcDiscount(cart.reduce((s,c)=>s+c.subtotal,0))}`;
+  msg += `\n*Total:* ₹${total}`;
+  if (name) msg += `\n\n*Naam:* ${name}`;
+  if (phone) msg += `\n*Phone:* ${phone}`;
+  if (address) msg += `\n*Address:* ${address}`;
+  msg += '\n\n_Please confirm my order!_';
+
+  const url = 'https://wa.me/918448648910?text=' + encodeURIComponent(msg);
+  window.open(url, '_blank');
 }
 
 // =====================
@@ -720,48 +1468,14 @@ function showNotif(msg) {
   const el = document.getElementById('notif');
   el.innerText = msg;
   el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 2500);
-}
-
-// =====================
-// PAY NOW (Razorpay)
-// =====================
-function payNow() {
-  const total = cart.reduce((s, c) => s + c.subtotal, 0);
-  if (total === 0) {
-    alert('Cart khali hai! Pehle kuch add karein.');
-    return;
-  }
-  var options = {
-    "key": "YOUR_RAZORPAY_KEY_ID",
-    "amount": total * 100,
-    "currency": "INR",
-    "name": "Deepak Kirana Store",
-    "description": "Grocery Payment",
-    "image": "https://via.placeholder.com/150/0a7c2f/ffffff?text=DKS",
-    "handler": function(response) {
-      alert("🎉 Payment Successful!\nPayment ID: " + response.razorpay_payment_id + "\nDhanyawaad! Aapka order jald deliver hoga.");
-      cart = [];
-      quantities = {};
-      products.forEach(p => { quantities[p.id] = 1; });
-      updateCartUI();
-      closeCart();
-      applyFilter();
-    },
-    "prefill": {
-      "name": "Customer",
-      "email": "customer@example.com",
-      "contact": "8448648910"
-    },
-    "theme": { "color": "#0a7c2f" }
-  };
-  var rzp = new Razorpay(options);
-  rzp.open();
+  setTimeout(() => el.classList.remove('show'), 2800);
 }
 
 // =====================
 // INIT
 // =====================
+loadState();
+updateCartUI();
 renderProducts(products);
 </script>
 
